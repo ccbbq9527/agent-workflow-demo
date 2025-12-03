@@ -1,0 +1,33 @@
+{
+  "workflowId": "demo-workflow",
+  "description": "Demo workflow: Agent1 (Weather) AND Agent2 (News) -> Agent3 (Advisor)",
+  "nodes": [
+    {
+      "nodeId": "agent1",
+      "agentClass": "WeatherAgent",
+      "dependencies": [],
+      "logicExpression": "AND",
+      "timeoutSeconds": 30,
+      "parameters": {
+        "city": "Beijing"
+      }
+    },
+    {
+      "nodeId": "agent2",
+      "agentClass": "NewsAgent",
+      "dependencies": [],
+      "logicExpression": "AND",
+      "timeoutSeconds": 60
+    },
+    {
+      "nodeId": "agent3",
+      "agentClass": "AdvisorAgent",
+      "dependencies": [
+        "agent1",
+        "agent2"
+      ],
+      "logicExpression": "AND",
+      "timeoutSeconds": 60
+    }
+  ]
+}

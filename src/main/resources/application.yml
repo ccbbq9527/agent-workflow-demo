@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: workflow-system
+
+# OpenAI配置
+openai:
+  # API密钥（为安全起见通过环境变量设置）
+  api-key: ${OPENAI_API_KEY:xxx}
+  
+  # OpenAI API的基础URL（可自定义代理或替代端点）
+  # 默认: https://api.openai.com/v1
+  # 示例:
+  #   - 自定义代理: https://your-proxy.com/v1
+  #   - Azure OpenAI: https://your-resource.openai.azure.com/openai/deployments/your-deployment
+  #   - 本地模型: http://localhost:8080/v1
+  base-url: ${OPENAI_BASE_URL:https://api.xxx.com/v1}
+  
+  # 模型名称（可配置）
+  model-name: ${OPENAI_MODEL:deepseek-v3}
+  
+  # LLM响应的温度 (0.0 - 2.0)
+  temperature: ${OPENAI_TEMPERATURE:0.7}
+  
+  # 请求超时（秒）
+  timeout: ${OPENAI_TIMEOUT:60}
+
+# 日志配置
+logging:
+  level:
+    com.interview.workflow: INFO
+    dev.langchain4j: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

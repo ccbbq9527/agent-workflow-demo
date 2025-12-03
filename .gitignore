@@ -1,0 +1,27 @@
+# Compiled class files
+*.class
+target/
+
+# Log files
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Application configs with secrets
+application-local.yml
+application-local.properties
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
